@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0f1923;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Oswald', sans-serif;
+  }
+}
+
+@layer components {
+  .font-oswald {
+    font-family: 'Oswald', sans-serif;
+  }
+
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-primary {
+    @apply inline-block bg-[#ff4655] text-white uppercase font-semibold text-sm tracking-widest;
+    padding: 16px 36px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #e03e4c;
+    transform: scale(1.02);
+  }
+
+  .btn-secondary {
+    @apply inline-block bg-white text-[#ff4655] uppercase font-semibold text-sm tracking-widest;
+    padding: 16px 36px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: #ece8e1;
+    transform: scale(1.02);
+  }
+
+  .label-style {
+    @apply uppercase font-semibold text-xs tracking-[0.12em];
+    font-family: 'Inter', sans-serif;
+  }
+
+  .diagonal-separator-up {
+    position: absolute;
+    left: -5%;
+    right: -5%;
+    height: 80px;
+    background: inherit;
+    transform: skewY(-2deg);
+    z-index: 2;
+  }
+
+  .diagonal-separator-down {
+    position: absolute;
+    left: -5%;
+    right: -5%;
+    height: 80px;
+    background: inherit;
+    transform: skewY(2deg);
+    z-index: 2;
+  }
+}
+
+/* Unfold Reveal Effect CSS */
+.unfold-reveal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.unfold-reveal.loaded {
+  visibility: visible;
+}
+
+.unfold-reveal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.strips-container {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  gap: 0;
+}
+
+.strip {
+  background-size: cover;
+  background-position: center;
+  height: 100%;
+  transform-origin: 50% 50%;
+  overflow: hidden;
+  will-change: transform, filter;
+  position: relative;
+}
+
+.rgb-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  filter: hue-rotate(120deg);
+  mix-blend-mode: screen;
+  will-change: transform;
+  z-index: 2;
+  opacity: 1;
+}
